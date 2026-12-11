@@ -21,7 +21,7 @@ metadata:
   labels:
     {{- include "opszero.labels" $ | nindent 4 }}
   annotations:
-    cert-manager.io/cluster-issuer: letsencrypt
+    cert-manager.io/cluster-issuer: {{ default $.Values.ingress.clusterIssuer $app.ingress.clusterIssuer | default "letsencrypt" | quote }}
     nginx.ingress.kubernetes.io/proxy-connect-timeout: "120"
     nginx.ingress.kubernetes.io/proxy-send-timeout: "120"
     nginx.ingress.kubernetes.io/proxy-read-timeout: "120"
@@ -34,7 +34,7 @@ metadata:
     {{- toYaml . | nindent 4 }}
   {{- end }}
 spec:
-  ingressClassName: nginx
+  ingressClassName: {{ default "nginx" $app.ingress.ingressClassName | quote }}
   rules:
     {{- with $app.ingress.hosts }}
     {{- range $host := . }}

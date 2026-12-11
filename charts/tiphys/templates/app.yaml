@@ -154,7 +154,7 @@ spec:
       nodeSelector:
         {{- toYaml $app.service.nodeSelector | nindent 8 }}
       {{- end }}
-      automountServiceAccountToken: true
+      automountServiceAccountToken: {{ ternary $app.service.automountServiceAccountToken $.Values.automountServiceAccountToken (hasKey $app.service "automountServiceAccountToken") }}
       hostPID: false
       hostIPC: false
       hostNetwork: false
@@ -307,7 +307,7 @@ metadata:
   labels:
     {{- include "opszero.labels" $ | nindent 4 }}
   annotations:
-    cert-manager.io/cluster-issuer: letsencrypt
+    cert-manager.io/cluster-issuer: {{ default $.Values.ingress.clusterIssuer $app.service.ingress.clusterIssuer | default "letsencrypt" | quote }}
     nginx.ingress.kubernetes.io/proxy-connect-timeout: "120"
     nginx.ingress.kubernetes.io/proxy-send-timeout: "120"
     nginx.ingress.kubernetes.io/proxy-read-timeout: "120"

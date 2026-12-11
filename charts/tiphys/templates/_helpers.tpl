@@ -37,6 +37,9 @@ app.kubernetes.io/managed-by: {{ .Release.Service }}
 Selector labels
 */}}
 {{- define "opszero.selectorLabels" -}}
+{{- if .Values.selectorIncludeInstance }}
+app.kubernetes.io/instance: {{ .Release.Name }}
+{{ end -}}
 app.kubernetes.io/name: {{ include "opszero.name" . }}
 {{- end }}
 
