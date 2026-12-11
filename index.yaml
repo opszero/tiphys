@@ -3,6 +3,21 @@ entries:
   tiphys:
   - apiVersion: v2
     appVersion: 1.16.3
+    created: "2026-12-11T11:32:26.773446562Z"
+    dependencies:
+    - condition: redis.enabled
+      name: redis
+      repository: https://charts.bitnami.com/bitnami
+      version: 17.3.11
+    description: A High Level Helm Chart
+    digest: 022ea80c5c2f806a7072e5d7f9088b052ad3e728f68088649c2cb7ee81fac659
+    name: tiphys
+    type: application
+    urls:
+    - https://github.com/opszero/tiphys/releases/download/tiphys-1.0.1-1/tiphys-1.0.1-1.tgz
+    version: 1.0.1-1
+  - apiVersion: v2
+    appVersion: 1.16.3
     created: "2025-06-04T15:32:44.259992445Z"
     dependencies:
     - condition: redis.enabled
@@ -1345,4 +1360,4 @@ entries:
     urls:
     - https://github.com/opszero/tiphys/releases/download/tiphys-0.1.1/tiphys-0.1.1.tgz
     version: 0.1.1
-generated: "2026-08-31T15:06:27.163565234Z"
+generated: "2026-12-11T11:32:26.773913942Z"
