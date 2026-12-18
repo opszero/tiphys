@@ -43,16 +43,6 @@ defaultImage: nginx:latest
 secretsAdditionalMounts:
   "/1password": 1password # path, secret name
 
-# Override with: https://artifacthub.io/packages/helm/bitnami/redis
-redis:
-  enabled: true # Enable Redis
-  # master:
-  #  persistence:
-  #    size: 50Gi
-  # replica:
-  #  persistence:
-  #    size: 50Gi
-
 datadog:
   enabled: true # Enable Datadog
   envName: develop
