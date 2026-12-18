@@ -317,6 +317,7 @@ metadata:
     nginx.ingress.kubernetes.io/proxy-body-size: "128m"
     {{- else if eq $class "nginx-inc" }}
     cert-manager.io/cluster-issuer: letsencrypt-nginx-inc
+    acme.cert-manager.io/http01-edit-in-place: "true"
     nginx.org/client-max-body-size: "128m"
     nginx.org/proxy-connect-timeout: "120s"
     nginx.org/proxy-read-timeout: "120s"
