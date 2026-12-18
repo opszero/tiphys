@@ -307,12 +307,26 @@ metadata:
   labels:
     {{- include "opszero.labels" $ | nindent 4 }}
   annotations:
+    {{- $class := default "nginx" $app.service.ingress.ingressClassName }}
+    {{- if eq $class "nginx" }}
     cert-manager.io/cluster-issuer: letsencrypt
     nginx.ingress.kubernetes.io/proxy-connect-timeout: "120"
     nginx.ingress.kubernetes.io/proxy-send-timeout: "120"
     nginx.ingress.kubernetes.io/proxy-read-timeout: "120"
     nginx.ingress.kubernetes.io/proxy-next-upstream-timeout: "120"
     nginx.ingress.kubernetes.io/proxy-body-size: "128m"
+    {{- else if eq $class "nginx-inc" }}
+    cert-manager.io/cluster-issuer: letsencrypt-nginx-inc
+    nginx.org/client-max-body-size: "128m"
+    nginx.org/proxy-connect-timeout: "120s"
+    nginx.org/proxy-read-timeout: "120s"
+    nginx.org/proxy-send-timeout: "120s"
+    # Security headers the old ingress-nginx added by default.
+    nginx.org/hsts: "true"
+    nginx.org/hsts-max-age: "31536000"
+    nginx.org/hsts-include-subdomains: "true"
+    nginx.org/server-tokens: "false"
+    {{- end }}
   {{- with $.Values.ingress.annotations }}
     {{- toYaml . | nindent 4 }}
   {{- end }}
@@ -322,7 +336,7 @@ metadata:
   {{- end }}
   {{- end }}
 spec:
-  ingressClassName: {{ default "nginx" $app.service.ingress.ingressClassName | quote }}
+  ingressClassName: {{ $class | quote }}
   rules:
     {{- with $app.service.ingress }}
     {{- with $app.service.ingress.hosts }}

@@ -53,10 +53,5 @@ datadog:
   enabled: false
   version: ""
 
-redis:
-  enabled: false
-  auth:
-    enabled: false
-
 apps: {}
 externals: {}
