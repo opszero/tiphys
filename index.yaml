@@ -3,6 +3,16 @@ entries:
   tiphys:
   - apiVersion: v2
     appVersion: 1.16.3
+    created: "2026-12-18T03:43:28.162550009Z"
+    description: A High Level Helm Chart
+    digest: 7c4b275446b5eaa1c5024cda8d87f5b219aca4ade131b989b5f776d8feb438ed
+    name: tiphys
+    type: application
+    urls:
+    - https://github.com/opszero/tiphys/releases/download/tiphys-1.1.1/tiphys-1.1.1.tgz
+    version: 1.1.1
+  - apiVersion: v2
+    appVersion: 1.16.3
     created: "2026-12-18T03:08:41.409073029Z"
     description: A High Level Helm Chart
     digest: 50bc74b66b99bc4002e831d9b33d39ef5f975a563a69d20f1f46d41ec053c753
@@ -1370,4 +1380,4 @@ entries:
     urls:
     - https://github.com/opszero/tiphys/releases/download/tiphys-0.1.1/tiphys-0.1.1.tgz
     version: 0.1.1
-generated: "2026-12-18T03:08:41.409386394Z"
+generated: "2026-12-18T03:43:28.162722165Z"
